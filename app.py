@@ -63,7 +63,7 @@ if st.button("Predict Price"):
     logging.info(f"Sending request to API. Payload:\n{json.dumps(payload, indent=2)}")
 
     try:
-        response = requests.post("http://127.0.0.1:8000/predict", json=payload, timeout=10)
+        response = requests.post("https://house-project-api.onrender.com/predict", json=payload, timeout=10)
         response.raise_for_status()
 
         prediction = response.json()["predicted_price"]
