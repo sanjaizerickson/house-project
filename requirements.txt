@@ -1,0 +1,7 @@
+streamlit
+fastapi
+uvicorn
+scikit-learn
+pandas
+joblib
+requests
