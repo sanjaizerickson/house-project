@@ -67,8 +67,15 @@ if st.button("Predict Price"):
     # Using json.dumps makes the log easier to read
     logging.info(f"Sending request to API. Payload:\n{json.dumps(payload, indent=2)}")
 
-    # Get API URL from environment variable (for Docker) or use production URL
-    API_URL = os.getenv("API_URL", "https://house-project-api.onrender.com")
+    # Get API URL from environment variable (required - no hardcoded fallback)
+    API_URL = os.getenv("API_URL")
+    
+    if not API_URL:
+        st.error("⚠️ API_URL not configured. Please set it in .env (local) or Secrets (Streamlit Cloud).")
+        logging.error("API_URL environment variable is not set")
+        st.stop()
+    
+    logging.info(f"Using API endpoint: {API_URL}")
     
     try:
         response = requests.post(f"{API_URL}/predict", json=payload, timeout=10)
