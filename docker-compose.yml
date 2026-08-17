@@ -1,0 +1,36 @@
+# Docker Compose Configuration
+# Runs both API and Streamlit containers together
+
+services:
+  # FastAPI Backend Service
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"  # Map container port 8000 to host port 8000
+    container_name: house-price-api
+    restart: unless-stopped
+    networks:
+      - house-network
+
+  # Streamlit Frontend Service
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    ports:
+      - "8501:8501"  # Map container port 8501 to host port 8501
+    environment:
+      - API_URL=http://api:8000  # Streamlit connects to API via Docker network
+    depends_on:
+      - api  # Ensure API starts before Streamlit
+    container_name: house-price-streamlit
+    restart: unless-stopped
+    networks:
+      - house-network
+
+# Define custom network for container communication
+networks:
+  house-network:
+    driver: bridge

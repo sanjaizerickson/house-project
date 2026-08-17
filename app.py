@@ -4,6 +4,11 @@ import streamlit as st
 import requests
 import logging # 1. Import the logging library
 import json     # Import json to pretty-print the payload
+import os       # Import os for environment variables
+from dotenv import load_dotenv  # Import dotenv to load .env file
+
+# Load environment variables from .env file
+load_dotenv()
 
 # 2. Configure basic logging
 logging.basicConfig(
@@ -62,8 +67,11 @@ if st.button("Predict Price"):
     # Using json.dumps makes the log easier to read
     logging.info(f"Sending request to API. Payload:\n{json.dumps(payload, indent=2)}")
 
+    # Get API URL from environment variable (for Docker) or use production URL
+    API_URL = os.getenv("API_URL", "https://house-project-api.onrender.com")
+    
     try:
-        response = requests.post("https://house-project-api.onrender.com/predict", json=payload, timeout=10)
+        response = requests.post(f"{API_URL}/predict", json=payload, timeout=10)
         response.raise_for_status()
 
         prediction = response.json()["predicted_price"]

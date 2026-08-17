@@ -1,0 +1,23 @@
+# Dockerfile for Streamlit Frontend
+# This packages your Streamlit UI into a container
+
+FROM python:3.11-slim
+
+# Set working directory inside container
+WORKDIR /app
+
+# Copy requirements file
+COPY requirements.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir streamlit requests python-dotenv
+
+# Copy Streamlit app and .env file
+COPY app.py .
+COPY .env .
+
+# Expose port 8501 for Streamlit
+EXPOSE 8501
+
+# Command to run Streamlit (configured for Docker)
+CMD ["streamlit", "run", "app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]

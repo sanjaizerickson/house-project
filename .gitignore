@@ -1,2 +1,3 @@
 house/
 __pycache__/
+.env
