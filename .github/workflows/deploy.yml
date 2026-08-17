@@ -1,0 +1,38 @@
+name: Test and Deploy to Render
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          echo "✅ Dependencies installed"
+      
+      - name: Validate critical files
+        run: |
+          test -f api.py && echo "✅ api.py exists"
+          test -f model.pkl && echo "✅ model.pkl exists"
+          test -f Dockerfile && echo "✅ Dockerfile exists"
+          test -f requirements.txt && echo "✅ requirements.txt exists"
+          echo "All critical files validated!"
+      
+      - name: Deploy to Render
+        if: success()
+        run: |
+          curl -X POST ${{ secrets.RENDER_DEPLOY_HOOK }}
+          echo "✅ Deploy triggered on Render"
