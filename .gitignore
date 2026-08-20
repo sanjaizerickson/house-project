@@ -1,3 +1,11 @@
 house/
 __pycache__/
 .env
+
+# AWS Lambda learning files (not used in production)
+lambda_handler.py
+requirements-lambda.txt
+Dockerfile.lambda
+
+# GitHub Actions - AWS ECR workflow (learning only, no secrets configured)
+.github/workflows/ecr-push.yml
