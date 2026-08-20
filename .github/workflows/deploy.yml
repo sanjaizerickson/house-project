@@ -31,8 +31,5 @@ jobs:
           test -f requirements.txt && echo "✅ requirements.txt exists"
           echo "All critical files validated!"
       
-      - name: Deploy to Render
-        if: success()
-        run: |
-          curl -X POST ${{ secrets.RENDER_DEPLOY_HOOK }}
-          echo "✅ Deploy triggered on Render"
+      # Deploy step removed - Render's Auto-Deploy (After CI Checks Pass) handles deployment
+      # Render waits for this workflow to pass, then deploys automatically
