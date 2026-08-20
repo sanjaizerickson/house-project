@@ -118,6 +118,14 @@ That is the correct separation of concerns:
 - FastAPI handles inference.
 - The model file stays on the API side.
 
+---
+
+## CI/CD Configuration
+
+**Testing "After CI Checks Pass" setting - Aug 20, 2026**
+
+The deployment now uses GitHub Actions validation before deploying to Render.
+
 ## Deployment Configuration
 
 ### Production API Endpoint
