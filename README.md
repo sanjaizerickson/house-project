@@ -5,7 +5,7 @@ Machine learning project for predicting house prices using Random Forest Regress
 ## 🚀 Live Deployment
 
 - **API:** [https://house-project-api-docker.onrender.com](https://house-project-api-docker.onrender.com)
-- **Frontend:** [https://house-price-fastapi-docker.streamlit.app](https://house-price-fastapi-docker.streamlit.app)
+- **Frontend:** [https://house-price-prediction-docker-render.streamlit.app](https://house-price-prediction-docker-render.streamlit.app)
 
 ## 📁 Project Structure
 
@@ -24,20 +24,18 @@ house-project/
 │   └── local/                    # Local development
 │       ├── Dockerfile.api        # API container
 │       ├── Dockerfile.streamlit  # Streamlit container
-│       ├── docker-compose.yml    # Orchestration
-│       └── README.md             # Docker usage guide
+│       └── docker-compose.yml    # Orchestration
 │
 ├── lambda/                       # AWS Lambda deployment (optional)
 │   ├── Dockerfile.lambda         # Lambda container
 │   ├── lambda_handler.py         # Lambda adapter
-│   ├── requirements-lambda.txt   # Lambda dependencies
-│   └── README.md                 # Lambda setup guide
+│   └── requirements-lambda.txt   # Lambda dependencies
 │
 ├── docs/                         # Documentation
-│   ├── PROJECT_FLOW.md           # Architecture & flow
-│   ├── LEARNING_ROADMAP.md       # Docker learning guide
-│   ├── AWS_LAMBDA_GUIDE.md       # Lambda vs Render comparison
-│   └── REORGANIZATION_PLAN.md    # Repository structure notes
+│   ├── ARCHITECTURE.md           # Architecture & flow
+│   ├── DOCKER_LEARNING.md        # Docker guide
+│   ├── DOCKER_LOCAL.md           # Local Docker setup
+│   └── AWS_LAMBDA.md             # Lambda deployment
 │
 ├── .github/workflows/            # CI/CD
 │   └── deploy.yml                # GitHub Actions validation
@@ -72,7 +70,7 @@ house-project/
 ├─────────────────────────────────────────────────────────────┤
 │                                                              │
 │   Streamlit Cloud (Frontend)                                │
-│   https://house-price-fastapi-docker.streamlit.app          │
+│   https://house-price-prediction-docker-render.streamlit.app│
 │                         │                                    │
 │                         ▼                                    │
 │                   [API Request]                              │
@@ -223,10 +221,10 @@ Response:
 
 ## 📚 Documentation
 
-- [📖 Project Flow & Architecture](docs/PROJECT_FLOW.md)
-- [🐳 Docker Learning Guide](docs/LEARNING_ROADMAP.md)
-- [☁️ AWS Lambda Deployment](docs/AWS_LAMBDA_GUIDE.md)
-- [📁 Repository Structure](docs/REORGANIZATION_PLAN.md)
+- [📖 Architecture](docs/ARCHITECTURE.md)
+- [🐳 Docker Learning](docs/DOCKER_LEARNING.md)
+- [🐳 Docker Local Setup](docs/DOCKER_LOCAL.md)
+- [☁️ AWS Lambda](docs/AWS_LAMBDA.md)
 
 ## 🔒 Security Notes
 
@@ -246,13 +244,7 @@ This is a learning/portfolio project. Feel free to:
 
 This project is for educational and portfolio purposes.
 
-## 👤 Author
-
-**Sanjay Bazhagan**
-- GitHub: [@sanjaizerickson](https://github.com/sanjaizerickson)
-- Project: [house-project](https://github.com/sanjaizerickson/house-project)
-
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - Dataset: House price data with 11 features
 - Framework: FastAPI for modern Python APIs
