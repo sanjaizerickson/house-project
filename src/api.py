@@ -3,9 +3,10 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 import joblib
-import logging # 1. Import the logging library
+import logging
+import os
 
-# 2. Configure basic logging to show time, level, and message
+# Configure basic logging to show time, level, and message
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - API - %(levelname)s - %(message)s'
@@ -14,7 +15,11 @@ logging.basicConfig(
 app = FastAPI()
 
 # Load trained model
-model = joblib.load("../data/model.pkl")
+# Get project root directory (parent of src/) for robust path resolution
+project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+model_path = os.path.join(project_root, "data", "model.pkl")
+model = joblib.load(model_path)
+logging.info(f"Model loaded from: {model_path}")
 
 class HouseData(BaseModel):
     area: int
