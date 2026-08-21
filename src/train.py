@@ -5,7 +5,7 @@ import joblib
 from sklearn.ensemble import RandomForestRegressor
 
 # Load dataset
-data = pd.read_csv("new_data.csv")
+data = pd.read_csv("../data/new_data.csv")
 
 # Features & target
 X = data.drop("price", axis=1)
@@ -16,6 +16,6 @@ model = RandomForestRegressor()
 model.fit(X, y)
 
 # Save model
-joblib.dump(model, "model.pkl")
+joblib.dump(model, "../data/model.pkl")
 
 print("Model trained and saved as model.pkl")

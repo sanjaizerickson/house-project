@@ -13,11 +13,11 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir fastapi uvicorn scikit-learn pandas joblib
 
 # Copy API code and trained model
-COPY api.py .
-COPY model.pkl .
+COPY src/api.py ./src/
+COPY data/model.pkl ./data/
 
 # Expose port 8000 for the API
 EXPOSE 8000
 
 # Command to run when container starts
-CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+CMD ["uvicorn", "src.api:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]

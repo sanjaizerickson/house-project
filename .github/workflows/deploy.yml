@@ -25,8 +25,8 @@ jobs:
       
       - name: Validate critical files
         run: |
-          test -f api.py && echo "✅ api.py exists"
-          test -f model.pkl && echo "✅ model.pkl exists"
+          test -f src/api.py && echo "✅ src/api.py exists"
+          test -f data/model.pkl && echo "✅ data/model.pkl exists"
           test -f Dockerfile && echo "✅ Dockerfile exists"
           test -f requirements.txt && echo "✅ requirements.txt exists"
           echo "All critical files validated!"

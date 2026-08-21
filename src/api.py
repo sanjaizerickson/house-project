@@ -14,7 +14,7 @@ logging.basicConfig(
 app = FastAPI()
 
 # Load trained model
-model = joblib.load("model.pkl")
+model = joblib.load("../data/model.pkl")
 
 class HouseData(BaseModel):
     area: int

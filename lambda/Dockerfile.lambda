@@ -1,0 +1,21 @@
+# Dockerfile.lambda
+# Docker image for AWS Lambda deployment
+# This is a LEARNING/REFERENCE file for understanding Lambda deployment
+# NOT used for Render deployment
+
+# Use AWS Lambda Python base image
+FROM public.ecr.aws/lambda/python:3.11
+
+# Copy requirements and install dependencies
+COPY requirements-lambda.txt ${LAMBDA_TASK_ROOT}/
+RUN pip install --no-cache-dir -r ${LAMBDA_TASK_ROOT}/requirements-lambda.txt
+
+# Copy API code, model, and Lambda handler
+COPY api.py ${LAMBDA_TASK_ROOT}/
+COPY model.pkl ${LAMBDA_TASK_ROOT}/
+COPY lambda_handler.py ${LAMBDA_TASK_ROOT}/
+
+# Set the Lambda handler
+# Format: filename.function_name
+# lambda_handler.py has a function called 'handler'
+CMD ["lambda_handler.handler"]
